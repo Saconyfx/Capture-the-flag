@@ -15,3 +15,9 @@ required.
 Memory-corruption bugs in a compiled binary — buffer overflows, ROP,
 heap bugs. Solved with a debugger, disassembler, and an exploit script;
 usually connects to a service over `nc`.
+
+### 🔍 Reverse Engineering (`reversing/`)
+Understanding a compiled binary without necessarily exploiting memory
+corruption — obfuscated checks, custom VMs/bytecode, keygens. Solved with
+a disassembler/decompiler; the goal is comprehension, not crash primitives.
+
