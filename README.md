@@ -10,3 +10,8 @@ of sec, with each challenge designed around a specific vulnerability, attack tec
 Bugs in an HTTP application — SSRF, SQLi, auth bypass, misconfigured
 storage/APIs. Solved with a browser, curl, or Burp; no binary tooling
 required.
+
+### 💥 Pwn / Binary Exploitation (`pwn/`)
+Memory-corruption bugs in a compiled binary — buffer overflows, ROP,
+heap bugs. Solved with a debugger, disassembler, and an exploit script;
+usually connects to a service over `nc`.
