@@ -21,3 +21,15 @@ Understanding a compiled binary without necessarily exploiting memory
 corruption — obfuscated checks, custom VMs/bytecode, keygens. Solved with
 a disassembler/decompiler; the goal is comprehension, not crash primitives.
 
+## Repository Structure
+
+```
+ctf-projects/
+├── web/
+│   └── challenges/
+├── pwn/
+│   └── (challenges/
+│   └── (challenges )
+└── README.md
+```
+
