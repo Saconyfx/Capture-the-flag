@@ -28,8 +28,9 @@ ctf-projects/
 ├── web/
 │   └── challenges/
 ├── pwn/
-│   └── (challenges/
-│   └── (challenges )
+│   └── challenges/      
+├── reversing/
+│   └── challenges/       
 └── README.md
 ```
 
