@@ -130,4 +130,9 @@ binary should be run on a specific architecture.
   third-party system
  
 
+ ## Disclaimer
  
+The challenges and vulnerabilities in this repository are intentionally
+created for educational and authorized security testing purposes.
+Do not use the techniques demonstrated in these challenges against systems
+without explicit authorization.
