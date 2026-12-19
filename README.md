@@ -82,3 +82,16 @@ docker compose build
 docker compose up -d          # starts the vulnerable service
 nc localhost <port>           # connect, same as a player would remotely
 ```
+
+To work on the exploit locally without touching the network service:
+ 
+```
+cd pwn/challenge-xx-name
+chmod +x ./chall               # the provided binary
+./chall                        # run it directly to test input/behavior
+gdb ./chall                    # or pwndbg/gef for step-through debugging
+python3 solver/solve.py localhost <port>   # run the reference exploit
+```
+ 
+The challenge's own README gives the exact binary name, protections
+enabled (NX/ASLR/canary/PIE), and libc version if one is provided.
