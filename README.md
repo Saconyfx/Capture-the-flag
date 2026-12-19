@@ -51,3 +51,21 @@ Inside each challenge directory you'll typically find:
 | Web | 01 | Link Preview | Medium–Hard | `web/challenge-01-link-preview/` |
  
 More challenges get added to this table as they're built.
+
+
+
+## Running a Challenge
+ 
+### Web (`web/`)
+ 
+Self-contained via Docker; spins up the full app (and any internal
+services) and exposes only the player-facing port:
+ 
+```
+cd web/challenge-xx-name
+docker compose build
+docker compose up
+```
+ 
+Then open the printed URL (e.g. `http://localhost:8000`) in a browser, or
+drive it with `curl`/Burp as the challenge's README describes.
