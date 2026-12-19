@@ -32,3 +32,14 @@ ctf-projects/
 │   └── (challenges )
 └── README.md
 ```
+
+Inside each challenge directory you'll typically find:
+ 
+```
+<category>/challenge-xx-name/
+├── README.md             # setup steps, hints, and the concept being taught
+├── docker-compose.yml    # (web) OR Dockerfile + binary (pwn/reversing)
+├── src/ (or app/, web/, etc. depending on the challenge)
+└── solver/                # reference solve, proves the intended path works
+```
+ 
