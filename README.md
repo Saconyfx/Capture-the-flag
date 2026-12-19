@@ -69,3 +69,16 @@ docker compose up
  
 Then open the printed URL (e.g. `http://localhost:8000`) in a browser, or
 drive it with `curl`/Burp as the challenge's README describes.
+
+
+### Pwn / Binary Exploitation (`pwn/`)
+ 
+Each challenge ships the exact binary that's running inside the container,
+so local analysis matches the remote target byte-for-byte:
+ 
+```
+cd pwn/challenge-xx-name
+docker compose build
+docker compose up -d          # starts the vulnerable service
+nc localhost <port>           # connect, same as a player would remotely
+```
