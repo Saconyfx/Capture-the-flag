@@ -32,4 +32,3 @@ ctf-projects/
 │   └── (challenges )
 └── README.md
 ```
-
