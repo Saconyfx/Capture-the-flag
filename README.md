@@ -95,3 +95,23 @@ python3 solver/solve.py localhost <port>   # run the reference exploit
  
 The challenge's own README gives the exact binary name, protections
 enabled (NX/ASLR/canary/PIE), and libc version if one is provided.
+
+
+### Reverse Engineering (`reversing/`)
+ 
+No remote service to connect to — the binary itself is the challenge.
+Analyze it locally with your tool of choice, then extract the flag:
+ 
+```
+cd reversing/challenge-xx-name
+chmod +x ./chall
+./chall                         # run it to see expected behavior/prompts
+ghidra ./chall                  # or IDA / Binary Ninja / radare2 for static analysis
+objdump -d ./chall | less       # quick disassembly without a full GUI tool
+strings ./chall                 # often a fast first pass
+python3 solver/solve.py         # run the reference solve (e.g. a keygen or input generator)
+```
+ 
+The challenge's own README will note whether a specific tool/version is
+expected (e.g. a custom VM needs a specific emulator) and whether the
+binary should be run on a specific architecture.
