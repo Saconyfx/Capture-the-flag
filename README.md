@@ -115,3 +115,19 @@ python3 solver/solve.py         # run the reference solve (e.g. a keygen or inpu
 The challenge's own README will note whether a specific tool/version is
 expected (e.g. a custom VM needs a specific emulator) and whether the
 binary should be run on a specific architecture.
+
+
+## Conventions Used Across Challenges
+ 
+- Every challenge has a single flag in the format `CTF{...}`
+- Every challenge's README includes **tiered hints** so a player can nudge
+  themselves forward without the full solve being spoiled
+- Every challenge ships a `solver/` (or equivalent exploit script) that
+  proves the intended solve path actually works, so nothing is handed out
+  broken
+- Nothing in any challenge reaches outside its own container(s)/sandbox —
+  these are built to be solved in isolation, not against any real or
+  third-party system
+ 
+
+ 
