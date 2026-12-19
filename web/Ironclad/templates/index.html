@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ironclad Construction Group | Building the Future</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- dev note: storage backend migrated to azure 2024-10 -->
+  <!-- storage-backend: azurevaultctfstorage.blob.core.windows.net -->
+  <!-- container: vault-files -->
+
+  <style>
+    :root {
+      --black:  #0a0a0a;
+      --white:  #ffffff;
+      --off:    #f4f3f0;
+      --grey:   #6b6b6b;
+      --rule:   #e0ddd8;
+      --yellow: #f5c400;
+      --mono:   'Courier New', monospace;
+      --cond:   'Barlow Condensed', sans-serif;
+      --body:   'Barlow', sans-serif;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--body);
+      background: var(--white);
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: var(--black);
+      display: flex;
+      align-items: center;
+      padding: 0 48px;
+      height: 64px;
+      border-bottom: 3px solid var(--yellow);
+    }
+
+    .logo {
+      font-family: var(--cond);
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-right: auto;
+    }
+
+    .logo-icon {
+      background: var(--yellow);
+      color: var(--black);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 7px;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      font-family: var(--cond);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #999;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+
+    /* ── HERO ── */
+    .hero {
+      margin-top: 64px;
+      height: calc(100vh - 64px);
+      background: var(--black);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0;
+      left: 48%;
+      width: 6px;
+      background: var(--yellow);
+      transform: skewX(-3deg);
+      z-index: 2;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 64px;
+      z-index: 3;
+      animation: fadeUp 0.7s ease both;
+    }
+
+    .hero-tag {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--yellow);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-tag::before {
+      content: '';
+      display: inline-block;
+      width: 32px; height: 2px;
+      background: var(--yellow);
+    }
+
+    .hero h1 {
+      font-family: var(--cond);
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 0.95;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 em { font-style: normal; color: var(--yellow); }
+
+    .hero-desc {
+      color: #888;
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.7;
+      max-width: 400px;
+      margin-bottom: 40px;
+    }
+
+    .hero-right {
+      position: relative;
+      background: #111;
+      overflow: hidden;
+    }
+
+    /* blueprint grid overlay */
+    .hero-right::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(245,196,0,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245,196,0,0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      z-index: 1;
+    }
+
+    .hero-stat-stack {
+      position: absolute;
+      bottom: 60px;
+      right: 48px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      animation: fadeUp 0.7s ease 0.2s both;
+    }
+
+    .hero-stat {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-left: 3px solid var(--yellow);
+      padding: 14px 20px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-stat-num {
+      font-family: var(--cond);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .hero-stat-lbl {
+      font-size: 0.72rem;
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 2px;
+    }
+
+    .hero-bg-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--cond);
+      font-size: 14rem;
+      font-weight: 800;
+      color: rgba(255,255,255,0.02);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      letter-spacing: -0.05em;
+    }
+
+    /* ── TICKER ── */
+    .ticker {
+      background: var(--yellow);
+      padding: 10px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .ticker-inner {
+      display: inline-flex;
+      gap: 48px;
+      animation: scroll 20s linear infinite;
+    }
+
+    .ticker-item {
+      font-family: var(--cond);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--black);
+    }
+
+    .ticker-item::before {
+      content: '◆';
+      margin-right: 14px;
+      font-size: 0.5rem;
+      vertical-align: middle;
+    }
+
+    /* ── ABOUT SECTION ── */
+    .about {
+      background: var(--off);
+      padding: 100px 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .about-left {
+      position: sticky;
+      top: 96px;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .section-tag {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--yellow);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      /* yellow line before tag */
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-tag::before {
+      content: '';
+      display: inline-block;
+      width: 24px; height: 2px;
+      background: var(--yellow);
+    }
+
+    .about-title {
+      font-family: var(--cond);
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 0.95;
+      letter-spacing: -0.01em;
+      margin-bottom: 24px;
+    }
+
+    .about-title em { font-style: normal; color: var(--yellow); }
+
+    .about-intro {
+      color: var(--grey);
+      font-size: 0.95rem;
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    /* CTF challenge card */
+    .ctf-card {
+      background: var(--black);
+      padding: 36px;
+      margin-top: 32px;
+      border-left: 4px solid var(--yellow);
+      animation: fadeUp 0.6s ease 0.1s both;
+    }
+
+    .ctf-card-label {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      color: var(--yellow);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .ctf-card-title {
+      font-family: var(--cond);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 14px;
+    }
+
+    .ctf-card p {
+      font-size: 0.85rem;
+      color: #666;
+      line-height: 1.75;
+      font-weight: 300;
+    }
+
+    /* challenge info blocks on the right */
+    .about-right {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      animation: fadeUp 0.6s ease 0.15s both;
+    }
+
+    .info-block {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      padding: 28px 32px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .info-block:hover {
+      background: var(--black);
+      border-color: var(--black);
+    }
+
+    .info-block:hover .info-title,
+    .info-block:hover .info-body { color: var(--white); }
+    .info-block:hover .info-num  { color: var(--yellow); }
+
+    .info-num {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      color: var(--yellow);
+      letter-spacing: 0.15em;
+      margin-bottom: 10px;
+      transition: color 0.2s;
+    }
+
+    .info-title {
+      font-family: var(--cond);
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+      transition: color 0.2s;
+    }
+
+    .info-body {
+      font-size: 0.82rem;
+      color: var(--grey);
+      line-height: 1.7;
+      font-weight: 300;
+      transition: color 0.2s;
+    }
+
+    .info-body code {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      background: rgba(245,196,0,0.12);
+      color: #b08a00;
+      padding: 1px 5px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black);
+      padding: 40px 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 3px solid var(--yellow);
+    }
+
+    .footer-brand {
+      font-family: var(--cond);
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .footer-copy {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      color: #333;
+      letter-spacing: 0.06em;
+    }
+
+    /* subtle employee portal link — CTF breadcrumb */
+    .portal-link {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      color: #222;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+    .portal-link:hover { color: #555; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes scroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="/" class="logo">
+      <span class="logo-icon">ICG</span>
+      Ironclad Construction Group
+    </a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-tag">Est. 1998 · Licensed & Insured</p>
+      <h1>We Build <em>What</em> Others Can't</h1>
+      <p class="hero-desc">
+        Ironclad Construction Group delivers commercial, industrial,
+        and infrastructure projects on time and on budget. Serving
+        the eastern seaboard for over 25 years.
+      </p>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-bg-text">BUILD</div>
+      <div class="hero-stat-stack">
+        <div class="hero-stat">
+          <div class="hero-stat-num">340+</div>
+          <div class="hero-stat-lbl">Projects Completed</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">25yr</div>
+          <div class="hero-stat-lbl">In Business</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">$2.4B</div>
+          <div class="hero-stat-lbl">Project Value</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-inner">
+      <span class="ticker-item">Commercial Construction</span>
+      <span class="ticker-item">Infrastructure Development</span>
+      <span class="ticker-item">Industrial Projects</span>
+      <span class="ticker-item">Cloud Security CTF</span>
+      <span class="ticker-item">Azure Misconfiguration</span>
+      <span class="ticker-item">Find The Flag</span>
+      <span class="ticker-item">Commercial Construction</span>
+      <span class="ticker-item">Infrastructure Development</span>
+      <span class="ticker-item">Industrial Projects</span>
+      <span class="ticker-item">Cloud Security CTF</span>
+      <span class="ticker-item">Azure Misconfiguration</span>
+      <span class="ticker-item">Find The Flag</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+
+    <div class="about-left">
+      <p class="section-tag">The Challenge</p>
+      <h2 class="about-title">About <em>This</em> CTF</h2>
+      <p class="about-intro">
+        Ironclad Construction Group recently migrated their internal
+        file storage to Microsoft Azure. Somewhere on that infrastructure
+        lives a file called <code style="font-family:'Courier New';font-size:0.85rem;background:#e8e8e4;padding:2px 5px;">flag.txt</code>.
+        <br><br>
+        The app says it's restricted. But is the cloud configured
+        to back that up?
+        <br><br>
+        This is a real-world cloud misconfiguration scenario.
+        No exploits. No brute force. Just recon, enumeration,
+        and knowing where to look.
+      </p>
+
+      <!-- CTF challenge info card -->
+      <div class="ctf-card">
+        <div class="ctf-card-label">CTF · Cloud Security</div>
+        <div class="ctf-card-title">Azure Blob Misconfiguration</div>
+        <p>
+          Category: Cloud / Web<br>
+          Difficulty: Medium<br>
+          Stack: Flask · Azure Blob Storage · Terraform<br><br>
+          You are an outsider. No credentials. No hints beyond what
+          the company left behind by accident.
+        </p>
+      </div>
+    </div>
+
+    <!-- 3 exploit steps as info blocks -->
+    <div class="about-right">
+
+      <div class="info-block">
+        <div class="info-num">STEP 01</div>
+        <div class="info-title">Recon the Target</div>
+        <p class="info-body">
+          Dig into the website. Check the page source, browser DevTools,
+          and HTTP response headers. Developers leave things behind —
+          storage account names, endpoints, config objects. Find them.
+        </p>
+      </div>
+
+      <div class="info-block">
+        <div class="info-num">STEP 02</div>
+        <div class="info-title">Enumerate the Blob</div>
+        <p class="info-body">
+          Once you have the storage account name, enumerate the container.
+          The Azure Blob REST API will list every file inside a public
+          container — no authentication required.
+        </p>
+      </div>
+
+      <div class="info-block">
+        <div class="info-num">STEP 03</div>
+        <div class="info-title">Retrieve the Flag</div>
+        <p class="info-body">
+          Download <code>flag.txt</code> directly from the blob storage URL.
+          No login. No token. The misconfiguration is your key.
+        </p>
+      </div>
+
+      <div class="info-block">
+        <div class="info-num">LEARN</div>
+        <div class="info-title">What You Take Away</div>
+        <p class="info-body">
+          Cloud misconfigurations are the #1 cause of real-world data breaches.
+          This challenge teaches you how to find and exploit them the same way
+          professional cloud pentesters do — using real tools on real infrastructure.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-brand">Ironclad Construction Group</span>
+    <span class="footer-copy">© 2024 IRONCLAD CONSTRUCTION GROUP LLC. ALL RIGHTS RESERVED.</span>
+    <!-- internal use only -->
+    <a href="/dashboard" class="portal-link">employee portal</a>
+  </footer>
+
+  <script>
+    /*
+     * ============================================================
+     * CTF LEAK #2 — JS CONFIG
+     * Storage account endpoint hardcoded in frontend by mistake.
+     * DevTools → Sources → find ICG_CONFIG
+     * ============================================================
+     */
+    const ICG_CONFIG = {
+      company:  "Ironclad Construction Group",
+      build:    "2024.11.04",
+      storage: {
+        provider:  "azure",
+        account:   "azurevaultctfstorage",
+        endpoint:  "https://azurevaultctfstorage.blob.core.windows.net",
+        container: "vault-files"
+      },
+      cdn: "https://cdn.ironclad-construction.com"
+    };
+  </script>
+
+</body>
+</html>
