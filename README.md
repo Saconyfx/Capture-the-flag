@@ -43,3 +43,11 @@ Inside each challenge directory you'll typically find:
 └── solver/                # reference solve, proves the intended path works
 ```
  
+
+## Challenge Index
+ 
+| Category | # | Name | Difficulty | Folder |
+|----------|---|------|------------|--------|
+| Web | 01 | Link Preview | Medium–Hard | `web/challenge-01-link-preview/` |
+ 
+More challenges get added to this table as they're built.
